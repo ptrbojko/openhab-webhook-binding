@@ -33,7 +33,7 @@ Context for expressions can be enriched with more than one req object in future.
 
 ### Example
 
-Following exaple of channel expression will update value of the channel whenever someone make a request to **http://[youropenhab]/webhook/[thingid]/[channelid]**.
+The following channel expression updates the channel when a request reaches `/webhook/{thingId}`. The first path segment selects the Thing, and the binding evaluates its configured channel expressions. A trailing channel ID does not select a channel.
 
 ```
 if (req.parameters.action[0] == "call") {

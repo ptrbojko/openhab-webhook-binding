@@ -14,35 +14,42 @@ package org.openhab.binding.webhook.internal.httprequest;
 
 import java.io.BufferedReader;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import com.google.gson.Gson;
+
+import org.eclipse.jdt.annotation.Nullable;
 
 /**
  * @author Piotr Bojko - Initial contribution
  */
 public class HttpRequestBodyWrapper {
     private final Supplier<BufferedReader> bodyReaderSupplier;
-    private String cachedString;
-    private Map<String, Object> cachedJson;
+    private @Nullable String cachedString;
+    private @Nullable Map<String, Object> cachedJson;
 
     public HttpRequestBodyWrapper(Supplier<BufferedReader> bodyReaderSupplier) {
         this.bodyReaderSupplier = bodyReaderSupplier;
     }
 
     public String getText() {
-        if (cachedString == null) {
-            cachedString = bodyReaderSupplier.get().lines().collect(Collectors.joining(System.lineSeparator()));
+        String result = cachedString;
+        if (result == null) {
+            result = bodyReaderSupplier.get().lines().collect(Collectors.joining(System.lineSeparator()));
+            cachedString = result;
         }
-        return cachedString;
+        return result;
     }
 
     public Map<String, Object> getJson() {
-        if (cachedJson == null) {
+        Map<String, Object> result = cachedJson;
+        if (result == null) {
             Gson gson = new Gson();
-            cachedJson = gson.<Map<String, Object>> fromJson(getText(), Map.class);
+            result = Objects.requireNonNull(gson.<Map<String, Object>> fromJson(getText(), Map.class));
+            cachedJson = result;
         }
-        return cachedJson;
+        return result;
     }
 }
