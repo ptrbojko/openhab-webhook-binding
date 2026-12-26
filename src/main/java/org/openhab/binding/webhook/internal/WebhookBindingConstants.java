@@ -12,7 +12,6 @@
  */
 package org.openhab.binding.webhook.internal;
 
-import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.openhab.core.thing.ThingTypeUID;
 
 /**
@@ -21,7 +20,6 @@ import org.openhab.core.thing.ThingTypeUID;
  *
  * @author Piotr Bojko - Initial contribution
  */
-@NonNullByDefault
 public class WebhookBindingConstants {
 
     public static final String BINDING_ID = "webhook";

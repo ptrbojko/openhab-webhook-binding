@@ -14,7 +14,6 @@ package org.openhab.binding.webhook.internal;
 
 import java.util.Set;
 
-import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.openhab.binding.webhook.internal.httprequest.RequestHandlerMediator;
 import org.openhab.binding.webhook.internal.httprequest.WebhookServlet;
@@ -25,10 +24,12 @@ import org.openhab.core.thing.binding.ThingHandler;
 import org.openhab.core.thing.binding.ThingHandlerFactory;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
-import org.osgi.service.http.HttpService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.ops4j.pax.web.service.http.HttpService;
+import org.ops4j.pax.web.service.http.NamespaceException;
+
+import jakarta.servlet.ServletException;
 
 /**
  * The {@link WebhookHandlerFactory} is responsible for creating things and thing
@@ -36,30 +37,28 @@ import org.slf4j.LoggerFactory;
  *
  * @author Piotr Bojko - Initial contribution
  */
-@NonNullByDefault
 @Component(configurationPid = "binding.webhook", service = ThingHandlerFactory.class)
 public class WebhookHandlerFactory extends BaseThingHandlerFactory {
-
-    private final Logger logger = LoggerFactory.getLogger(WebhookHandlerFactory.class);
 
     private static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set
             .of(WebhookBindingConstants.THING_TYPE_WEBHOOK);
 
+    private static final String WEBHOOK_ALIAS = "/webhook";
+
     private final RequestHandlerMediator mediator;
+    private final HttpService httpService;
 
     @Activate
-    public WebhookHandlerFactory(@Reference HttpService httpService) {
+    public WebhookHandlerFactory(@Reference HttpService httpService) throws ServletException, NamespaceException {
         this.mediator = new RequestHandlerMediator();
-        initServlet(httpService);
+        this.httpService = httpService;
+        httpService.registerServlet(WEBHOOK_ALIAS, new WebhookServlet(mediator), null,
+                httpService.createDefaultHttpContext());
     }
 
-    private void initServlet(HttpService httpService) {
-        try {
-            httpService.registerServlet("/webhook", new WebhookServlet(this.mediator), null,
-                    httpService.createDefaultHttpContext());
-        } catch (Exception e) {
-            logger.error("Cannot register servlet", e);
-        }
+    @Deactivate
+    public void deactivate() {
+        httpService.unregister(WEBHOOK_ALIAS);
     }
 
     @Override

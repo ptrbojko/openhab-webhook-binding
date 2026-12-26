@@ -14,16 +14,13 @@ package org.openhab.binding.webhook.internal.httprequest;
 
 import java.io.IOException;
 
-import javax.servlet.http.HttpServletResponse;
-
-import org.eclipse.jdt.annotation.NonNullByDefault;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Wrapper for raw HttpServletResponse class with helper methods for scripting
  *
  * @author Piotr Bojko - Initial contribution
  */
-@NonNullByDefault
 public class HttpResponseWrapper {
     private final HttpServletResponse response;
 
