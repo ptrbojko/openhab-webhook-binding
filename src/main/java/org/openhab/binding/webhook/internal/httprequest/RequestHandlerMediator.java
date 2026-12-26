@@ -17,12 +17,10 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import org.apache.commons.jexl3.JexlContext;
-import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
  * @author Piotr Bojko - Initial contribution
  */
-@NonNullByDefault
 public class RequestHandlerMediator {
 
     private final Map<String, Consumer<JexlContext>> observers = new HashMap<>();

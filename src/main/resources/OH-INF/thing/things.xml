@@ -24,6 +24,10 @@
 		<item-type>DateTime</item-type>
 		<label>Last request</label><!-- Use uppercase words, except prepositions. 2-3 words, max 25 chars -->
 		<description>Timestamp of the last request to the webhook.</description>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Timestamp</tag>
+		</tags>
 		<state readOnly="true"/>
 	</channel-type>
 

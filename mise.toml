@@ -1,0 +1,5 @@
+[tools]
+# Keep the binding runnable on the default openHAB 5.3 JVM.
+java = "temurin-21"
+# Match the Maven wrapper in openhab/openhab-addons at tag 5.3.0.
+maven = "3.10.3"

@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import org.eclipse.jdt.annotation.Nullable;
 import org.openhab.core.library.types.DecimalType;
 import org.openhab.core.library.types.OnOffType;
 import org.openhab.core.library.types.OpenClosedType;
@@ -37,7 +38,7 @@ public class ExpressionResultConverter {
         converters.put("Contact", this::convertToOpenClosedType);
     }
 
-    public State convert(String stateType, Object o) {
+    public State convert(@Nullable String stateType, Object o) {
         return converters.getOrDefault(stateType, this::convertToStringType).apply(o);
     }
 

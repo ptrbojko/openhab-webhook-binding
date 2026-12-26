@@ -21,7 +21,6 @@ import org.apache.commons.jexl3.JexlBuilder;
 import org.apache.commons.jexl3.JexlContext;
 import org.apache.commons.jexl3.JexlEngine;
 import org.apache.commons.jexl3.JexlScript;
-import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.openhab.binding.webhook.internal.httprequest.RequestHandlerMediator;
 import org.openhab.core.library.types.DateTimeType;
 import org.openhab.core.thing.Channel;
@@ -40,7 +39,6 @@ import org.slf4j.LoggerFactory;
  *
  * @author Piotr Bojko - Initial contribution
  */
-@NonNullByDefault
 public class WebhookHandler extends BaseThingHandler {
 
     private static final JexlEngine JEXL = new JexlBuilder().create();

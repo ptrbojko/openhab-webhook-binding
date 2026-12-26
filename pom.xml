@@ -7,7 +7,7 @@
   <parent>
     <groupId>org.openhab.addons</groupId>
     <artifactId>org.openhab.addons.reactor</artifactId>
-    <version>4.0.3</version>
+    <version>5.3.0</version>
   </parent>
 
   <groupId>org.openhab.addons.bundles</groupId>
@@ -18,11 +18,11 @@
 
   <properties>
     <report.fail.on.error>false</report.fail.on.error>
-    <spotless.version>2.0.3</spotless.version>
+    <spotless.version>2.44.3</spotless.version>
     <spotless.check.skip>true</spotless.check.skip> <!-- Spotless disabled for now -->
-    <sat.version>0.13.0</sat.version>
-    <maven.compiler.target>17</maven.compiler.target>
-    <maven.compiler.source>17</maven.compiler.source>
+    <sat.version>0.18.0</sat.version>
+    <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
     <basedirRoot>etc</basedirRoot>
     <project.scm.id>github</project.scm.id>
   </properties>
@@ -71,14 +71,14 @@
   <dependency>
     <groupId>org.mockito</groupId>
     <artifactId>mockito-core</artifactId>
-    <version>5.3.1</version>
+    <version>5.21.0</version>
     <scope>test</scope>
   </dependency>
 
   <dependency>
   <groupId>org.mockito</groupId>
   <artifactId>mockito-junit-jupiter</artifactId>
-  <version>5.3.1</version>
+  <version>5.21.0</version>
   <scope>test</scope>
   </dependency>
 
@@ -97,7 +97,7 @@
       <plugin>
         <groupId>org.commonjava.maven.plugins</groupId>
         <artifactId>directory-maven-plugin</artifactId>
-        <version>0.3.1</version>
+        <version>1.0</version>
         <executions>
           <execution>
             <id>directories</id>
@@ -150,7 +150,7 @@
           <java>
             <eclipse>
               <file>openhab_codestyle.xml</file>
-              <version>4.13.0</version>
+              <version>4.25</version>
             </eclipse>
             <removeUnusedImports/>
             <importOrder>
@@ -173,7 +173,7 @@
                 <files>
                   <file>openhab_wst_xml_files.prefs</file>
                 </files>
-                <version>4.13.0</version>
+                <version>4.21.0</version>
               </eclipseWtp>
               <trimTrailingWhitespace/>
               <endWithNewline/>
@@ -188,7 +188,7 @@
                 <files>
                   <file>openhab_wst_pom_file.prefs</file>
                 </files>
-                <version>4.13.0</version>
+                <version>4.21.0</version>
               </eclipseWtp>
               <trimTrailingWhitespace/>
               <endWithNewline/>
@@ -216,7 +216,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-dependency-plugin</artifactId>
-        <version>3.6.0</version>
+        <version>3.8.1</version>
         <executions>
           <execution>
             <id>embed-dependencies</id>
@@ -260,18 +260,6 @@
 
   <repositories>
     <repository>
-      <id>jcenter</id>
-      <name>JCenter Repository</name>
-      <url>https://jcenter.bintray.com</url>
-      <releases>
-        <enabled>true</enabled>
-        <updatePolicy>never</updatePolicy>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-    <repository>
       <id>openhab-artifactory-release</id>
       <name>JFrog Artifactory Repository</name>
       <url>https://openhab.jfrog.io/openhab/libs-release</url>
@@ -298,10 +286,6 @@
   </repositories>
 
   <pluginRepositories>
-    <pluginRepository>
-      <id>jcenter</id>
-      <url>https://jcenter.bintray.com</url>
-    </pluginRepository>
     <pluginRepository>
       <id>openhab-artifactory-release</id>
       <url>https://openhab.jfrog.io/openhab/libs-release</url>

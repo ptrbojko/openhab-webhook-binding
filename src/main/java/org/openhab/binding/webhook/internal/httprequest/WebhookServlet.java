@@ -15,20 +15,21 @@ package org.openhab.binding.webhook.internal.httprequest;
 import java.io.IOException;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.jexl3.JexlContext;
 import org.apache.commons.jexl3.MapContext;
-import org.apache.commons.lang3.StringUtils;
+import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
  * Servlet implementing a webhook to be called by other services
  *
  * @author Piotr Bojko - Initial contribution
  */
+@NonNullByDefault({}) // HttpServlet methods are not annotated
 public class WebhookServlet extends HttpServlet {
 
     private static final long serialVersionUID = 7516477295622773147L;
@@ -62,7 +63,7 @@ public class WebhookServlet extends HttpServlet {
     private void respond(HttpServletRequest req, HttpServletResponse resp) {
         JexlContext context = new MapContext(map(req, resp));
         String path = req.getPathInfo();
-        if (StringUtils.isBlank(path)) {
+        if (path == null || path.isBlank()) {
             return;
         }
         String[] split = path.split("/");

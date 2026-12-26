@@ -16,29 +16,32 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Map;
+import java.util.Objects;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.eclipse.jdt.annotation.Nullable;
 
 /**
  * @author Piotr Bojko - Initial contribution
  */
 public class HttpRequestWrapper {
     private final HttpServletRequest request;
-    private HttpRequestBodyWrapper cachedBody;
+    private @Nullable HttpRequestBodyWrapper cachedBody;
 
     public HttpRequestWrapper(HttpServletRequest request) {
         this.request = request;
     }
 
     public String getMethod() {
-        return request.getMethod();
+        return Objects.requireNonNull(request.getMethod());
     }
 
     public Map<String, String[]> getParameters() {
         return request.getParameterMap();
     }
 
-    public HttpRequestBodyWrapper getBody() {
+    public @Nullable HttpRequestBodyWrapper getBody() {
         if (cachedBody == null) {
             try {
                 BufferedReader reader = new BufferedReader(new InputStreamReader(request.getInputStream()));
